@@ -30,7 +30,7 @@ def get_score(results):
     #                                 results["test_precision"].mean(),
     #                                 results["test_recall"].mean(),
     #                                 results["test_roc"].mean())
-    ans = "{}\n".format(results["test_accuracy"].mean())
+    ans = "{}\n".format(results["test_accuracy"])
     return ans
 
 
@@ -114,7 +114,7 @@ def get_result_split(df, target, is_multiclass):
         model_dict[model].fit(x_train, y_train)
         y_pred = model_dict[model].predict(x_test)
         acc = accuracy_score(y_test, y_pred, normalize=True)
-        result = {"test_accuracy": [acc]}
+        result = {"test_accuracy": acc}
         # result = cross_validate(estimator=model_dict[model], X=df.drop(
         #     target, axis=1), y=df[target], cv=5, scoring=scoring, return_train_score=True, verbose=0)
         print("Fitting done with {}".format(model))
@@ -163,7 +163,7 @@ def classify_dataset(dataset):
             to_take.append(dataset["target"])
             selected_df = df[to_take]
 
-            results = get_result(
+            results = get_result_split(
                 selected_df, dataset["target"], dataset['is_multiclass'])
             # write result for that k for that method
             print(f"Writing Results for {method} and k={k}... ")
