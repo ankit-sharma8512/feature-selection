@@ -8,12 +8,12 @@ def save_figs(k, scores, fs_method, name):
     print("Plotting for {},{}".format(name, fs_method))
     plt.figure(figsize=(14, 5))
     for model in models:
-        plt.plot(range(1, k+1), scores[model], label=model)
+        plt.plot(range(1, k+1, 4), scores[model][::4], label=model)
     plt.title("{}//{}".format(name, fs_method))
     plt.xlabel("No. of features")
-    plt.xticks(range(1, k+1))
+    plt.xticks(range(1, k+1, 4))
     plt.ylabel("Accuracy")
-    plt.legend(loc='upper right')
+    plt.legend(loc='lower right')
     plt.savefig('./plots/graphs/{}_{}.png'.format(name, fs_method))
     plt.close()
 
@@ -21,15 +21,20 @@ def save_figs(k, scores, fs_method, name):
 def save_accuracy_table_entry(file, dataset):
     df = pd.read_csv("./results/{}.txt".format(dataset["name"]))
     row = df.query("accuracy == accuracy.max()").query("k == k.min()")
-    write_str = "{},{},{},{},{},{},{},{},{}\n".format(dataset["name"],
-                                                      row["model"].iloc[0],
-                                                      row["fs_method"].iloc[0],
-                                                      row["k"].iloc[0],
-                                                      row["accuracy"].iloc[0],
-                                                      row["fmeasure"].iloc[0],
-                                                      row["precision"].iloc[0],
-                                                      row["recall"].iloc[0],
-                                                      row["roc"].iloc[0])
+    # write_str = "{},{},{},{},{},{},{},{},{}\n".format(dataset["name"],
+    #                                                   row["model"].iloc[0],
+    #                                                   row["fs_method"].iloc[0],
+    #                                                   row["k"].iloc[0],
+    #                                                   row["accuracy"].iloc[0],
+    #                                                   row["fmeasure"].iloc[0],
+    #                                                   row["precision"].iloc[0],
+    #                                                   row["recall"].iloc[0],
+    #                                                   row["roc"].iloc[0])
+    write_str = "{},{},{},{},{}\n".format(dataset["name"],
+                                          row["model"].iloc[0],
+                                          row["fs_method"].iloc[0],
+                                          row["k"].iloc[0],
+                                          row["accuracy"].iloc[0])
     file.write(write_str)
 
 

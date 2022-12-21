@@ -4,6 +4,11 @@ fs_methods_all = ['nofs', 'corr', 'tree', 'var', 'lrs',
 
 models_all = ['lr', 'nb', 'knn', 'rf', 'dt', 'gb', 'ab', 'svc', 'ri', 'xgb']
 
-fs_methods = fs_methods_all
+fs_methods_heuristics = ['gen', 'ps', 'mrf', 'gr', 'sm']
 
-models = models_all
+mm = ['nb', 'rf', 'ab', 'gb', 'lr']
+fs = ['muin', 'lass', 'rfe', 'chi']
+
+fs_methods = fs
+
+models = mm

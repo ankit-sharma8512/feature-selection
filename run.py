@@ -5,7 +5,7 @@ from observations.heatmap import plot_heatmaps
 
 if __name__ == "__main__":
     for dataset in data_files:
-        # classify_dataset(dataset)
+        classify_dataset(dataset)
         pass
     print("Plotting Accuracy Graphs")
     save_acc_graphs()
